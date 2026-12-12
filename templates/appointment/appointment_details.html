@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Rendez-vous{% endblock %}
+{% block content %}
+<h1>Rendez-vous du {{ appointment.appointment_date|date:"d/m/Y à H:i" }}</h1>
+
+<div class="card">
+    <dl>
+        <dt>Patient</dt><dd><a href="{% url 'account:patient_details' appointment.patient.pk %}">{{ appointment.patient }}</a></dd>
+        <dt>Médecin</dt><dd><a href="{% url 'account:doctor_details' appointment.doctor.pk %}">{{ appointment.doctor }}</a></dd>
+        <dt>Date et heure</dt><dd>{{ appointment.appointment_date|date:"d/m/Y H:i" }}</dd>
+        <dt>Durée</dt><dd>{{ appointment.duration_minutes }} minutes</dd>
+        <dt>Statut</dt><dd><span class="badge {{ appointment.status }}">{{ appointment.get_status_display }}</span></dd>
+        <dt>Motif</dt><dd>{{ appointment.reason|linebreaksbr }}</dd>
+        <dt>Ordonnance</dt>
+        <dd>{% if appointment.prescription %}<a href="{{ appointment.prescription.url }}">Télécharger le PDF</a>{% else %}—{% endif %}</dd>
+        <dt>Créé le</dt><dd>{{ appointment.created_at|date:"d/m/Y H:i" }}</dd>
+        <dt>Modifié le</dt><dd>{{ appointment.updated_at|date:"d/m/Y H:i" }}</dd>
+    </dl>
+
+    <a class="btn btn-warning" href="{% url 'appointment:appointment_update' appointment.pk %}">Modifier</a>
+    <a class="btn btn-danger" href="{% url 'appointment:appointment_delete' appointment.pk %}">Supprimer</a>
+    <a class="btn btn-secondary" href="{% url 'appointment:appointments_list' %}">Retour à la liste</a>
+</div>
+{% endblock %}

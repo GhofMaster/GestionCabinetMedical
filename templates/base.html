@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Cabinet médical{% endblock %} · Gestion Cabinet Médical</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f9; margin: 0; color: #1f2d3d; }
+        nav { background: #2c3e50; padding: 0 30px; display: flex; align-items: center; gap: 4px; }
+        nav .brand { color: #fff; font-weight: 700; margin-right: 24px; padding: 16px 0; text-decoration: none; }
+        nav a.link { color: #cfd8e3; text-decoration: none; padding: 16px 14px; }
+        nav a.link:hover, nav a.link.active { color: #fff; background: #34495e; }
+        nav .admin { margin-left: auto; }
+        main { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        h1 { color: #2c3e50; margin: 0 0 20px; font-size: 26px; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; flex-wrap: wrap; }
+        .toolbar h1 { margin: 0; }
+        table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.08); border-radius: 6px; overflow: hidden; }
+        th, td { border-bottom: 1px solid #e5e9ef; padding: 11px 12px; text-align: left; vertical-align: middle; }
+        th { background: #2c3e50; color: #fff; font-weight: 600; }
+        tr:nth-child(even) td { background: #f8fafc; }
+        tr:hover td { background: #e8f0fe; }
+        td.actions { white-space: nowrap; }
+        .btn { display: inline-block; padding: 7px 13px; border-radius: 5px; text-decoration: none; border: 0;
+               font-size: 14px; cursor: pointer; color: #fff; background: #2f80ed; }
+        .btn:hover { filter: brightness(.92); }
+        .btn-sm { padding: 4px 9px; font-size: 13px; }
+        .btn-info { background: #17a2b8; } .btn-warning { background: #e69500; }
+        .btn-danger { background: #d64545; } .btn-secondary { background: #7b8794; }
+        .btn-success { background: #27ae60; }
+        .card { background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.08); padding: 24px; margin-bottom: 20px; }
+        .card dl { display: grid; grid-template-columns: 220px 1fr; gap: 10px 16px; margin: 0 0 20px; }
+        .card dt { font-weight: 600; color: #52606d; }
+        .card dd { margin: 0; }
+        .form-row { margin-bottom: 16px; }
+        .form-row label { display: block; font-weight: 600; margin-bottom: 5px; }
+        .form-row input[type=text], .form-row input[type=email], .form-row input[type=password],
+        .form-row input[type=date], .form-row input[type=datetime-local], .form-row input[type=number],
+        .form-row select, .form-row textarea { width: 100%; max-width: 480px; padding: 8px 10px; border: 1px solid #c9d2dc; border-radius: 5px; font-size: 14px; }
+        .form-row input:disabled { background: #eef1f4; color: #7b8794; }
+        .form-row ul { list-style: none; padding: 0; margin: 0; }
+        .form-row ul li label { font-weight: normal; display: inline; }
+        .help { color: #7b8794; font-size: 12.5px; margin-top: 4px; }
+        .help ul { padding-left: 18px; margin: 2px 0; }
+        .errorlist { color: #d64545; margin: 4px 0; padding-left: 18px; font-size: 13.5px; }
+        .messages { list-style: none; padding: 0; margin: 0 0 20px; }
+        .messages li { padding: 11px 14px; border-radius: 5px; margin-bottom: 8px; }
+        .messages .success { background: #e3f6ea; color: #1e7a45; border: 1px solid #b7e4c7; }
+        .messages .error { background: #fdeaea; color: #a52a2a; border: 1px solid #f5c2c2; }
+        .badge { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 12.5px; background: #e5e9ef; }
+        .badge.PENDING { background: #fff3cd; color: #8a6100; }
+        .badge.CONFIRMED { background: #d4f4e2; color: #1e7a45; }
+        .badge.CANCELLED { background: #fde2e2; color: #a52a2a; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 26px; }
+        .stat { background: #fff; border-radius: 6px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.08); text-decoration: none; color: inherit; }
+        .stat strong { display: block; font-size: 30px; color: #2c3e50; }
+        .warning-box { background: #fff7e6; border: 1px solid #ffd591; padding: 14px; border-radius: 5px; margin-bottom: 18px; }
+        .filters a { margin-right: 6px; }
+        .muted { color: #7b8794; }
+    </style>
+</head>
+<body>
+<nav>
+    <a class="brand" href="{% url 'appointment:home' %}">🩺 Cabinet Médical</a>
+    {% with u=request.resolver_match.url_name %}
+    <a class="link {% if u == 'home' %}active{% endif %}" href="{% url 'appointment:home' %}">Accueil</a>
+    <a class="link {% if 'doctor' in u %}active{% endif %}" href="{% url 'account:doctors_list' %}">Médecins</a>
+    <a class="link {% if 'patient' in u %}active{% endif %}" href="{% url 'account:patients_list' %}">Patients</a>
+    <a class="link {% if 'specialt' in u %}active{% endif %}" href="{% url 'account:specialties_list' %}">Spécialités</a>
+    <a class="link {% if 'appointment' in u %}active{% endif %}" href="{% url 'appointment:appointments_list' %}">Rendez-vous</a>
+    {% endwith %}
+    <a class="link admin" href="{% url 'admin:index' %}">Admin</a>
+</nav>
+<main>
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer une spécialité{% endblock %}
+{% block content %}
+<h1>Supprimer la spécialité</h1>
+{% url 'account:specialties_list' as cancel_url %}
+{% include 'includes/confirm_delete.html' %}
+{% endblock %}

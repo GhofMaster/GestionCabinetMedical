@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Rendez-vous{% endblock %}
+{% block content %}
+<div class="toolbar">
+    <h1>Liste des rendez-vous</h1>
+    <a class="btn" href="{% url 'appointment:appointment_create' %}">+ Nouveau rendez-vous</a>
+</div>
+
+<p class="filters">
+    Filtrer :
+    <a class="badge" href="?">Tous</a>
+    {% for value, label in statuses %}
+    <a class="badge {{ value }}" href="?status={{ value }}">{% if value == current_status %}<strong>{{ label }}</strong>{% else %}{{ label }}{% endif %}</a>
+    {% endfor %}
+</p>
+
+<table>
+    <tr>
+        <th>Date et heure</th>
+        <th>Patient</th>
+        <th>Médecin</th>
+        <th>Durée</th>
+        <th>Motif</th>
+        <th>Statut</th>
+        <th>Ordonnance</th>
+        <th>Actions</th>
+    </tr>
+    {% for a in appointments %}
+    <tr>
+        <td>{{ a.appointment_date|date:"d/m/Y H:i" }}</td>
+        <td>{{ a.patient }}</td>
+        <td>{{ a.doctor }}</td>
+        <td>{{ a.duration_minutes }} min</td>
+        <td>{{ a.reason|truncatechars:35 }}</td>
+        <td><span class="badge {{ a.status }}">{{ a.get_status_display }}</span></td>
+        <td>{% if a.prescription %}<a href="{{ a.prescription.url }}">PDF</a>{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td class="actions">
+            <a class="btn btn-sm btn-info" href="{% url 'appointment:appointment_details' a.pk %}">Détails</a>
+            <a class="btn btn-sm btn-warning" href="{% url 'appointment:appointment_update' a.pk %}">Modifier</a>
+            <a class="btn btn-sm btn-danger" href="{% url 'appointment:appointment_delete' a.pk %}">Supprimer</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="8" class="muted">Aucun rendez-vous trouvé.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

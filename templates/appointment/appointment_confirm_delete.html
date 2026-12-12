@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer un rendez-vous{% endblock %}
+{% block content %}
+<h1>Supprimer le rendez-vous</h1>
+{% url 'appointment:appointments_list' as cancel_url %}
+{% include 'includes/confirm_delete.html' %}
+{% endblock %}

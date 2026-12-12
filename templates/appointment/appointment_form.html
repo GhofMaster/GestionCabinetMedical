@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Modifier{% else %}Nouveau{% endif %} rendez-vous{% endblock %}
+{% block content %}
+<h1>{% if object %}Modifier le rendez-vous{% else %}Nouveau rendez-vous{% endif %}</h1>
+{% url 'appointment:appointments_list' as cancel_url %}
+{% include 'includes/form.html' %}
+{% endblock %}

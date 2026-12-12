@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Spécialités{% endblock %}
+{% block content %}
+<div class="toolbar">
+    <h1>Liste des spécialités</h1>
+    <a class="btn" href="{% url 'account:specialty_create' %}">+ Ajouter une spécialité</a>
+</div>
+
+<table>
+    <tr><th>Nom</th><th>Nombre de médecins</th><th>Actions</th></tr>
+    {% for specialty in specialties %}
+    <tr>
+        <td>{{ specialty.name }}</td>
+        <td>{{ specialty.doctors.all|length }}</td>
+        <td class="actions">
+            <a class="btn btn-sm btn-info" href="{% url 'account:specialty_details' specialty.pk %}">Détails</a>
+            <a class="btn btn-sm btn-warning" href="{% url 'account:specialty_update' specialty.pk %}">Modifier</a>
+            <a class="btn btn-sm btn-danger" href="{% url 'account:specialty_delete' specialty.pk %}">Supprimer</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3" class="muted">Aucune spécialité trouvée.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

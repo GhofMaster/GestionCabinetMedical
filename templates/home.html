@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Accueil{% endblock %}
+{% block content %}
+<h1>Gestion du cabinet médical</h1>
+
+<div class="stats">
+    <a class="stat" href="{% url 'account:doctors_list' %}"><strong>{{ nb_doctors }}</strong>Médecins</a>
+    <a class="stat" href="{% url 'account:patients_list' %}"><strong>{{ nb_patients }}</strong>Patients</a>
+    <a class="stat" href="{% url 'account:specialties_list' %}"><strong>{{ nb_specialties }}</strong>Spécialités</a>
+    <a class="stat" href="{% url 'appointment:appointments_list' %}"><strong>{{ nb_appointments }}</strong>Rendez-vous</a>
+</div>
+
+<div class="toolbar">
+    <h2 style="margin:0">Prochains rendez-vous</h2>
+    <a class="btn" href="{% url 'appointment:appointment_create' %}">+ Nouveau rendez-vous</a>
+</div>
+<table>
+    <tr><th>Date</th><th>Patient</th><th>Médecin</th><th>Motif</th><th>Statut</th></tr>
+    {% for a in next_appointments %}
+    <tr>
+        <td>{{ a.appointment_date|date:"d/m/Y H:i" }}</td>
+        <td>{{ a.patient }}</td>
+        <td>{{ a.doctor }}</td>
+        <td>{{ a.reason|truncatechars:40 }}</td>
+        <td><span class="badge {{ a.status }}">{{ a.get_status_display }}</span></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="muted">Aucun rendez-vous à venir.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

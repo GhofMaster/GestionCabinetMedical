@@ -1,0 +1,10 @@
+<div class="card">
+    <div class="warning-box">
+        Êtes-vous sûr de vouloir supprimer <strong>« {{ object }} »</strong> ? Cette action est irréversible.
+    </div>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+        <a href="{{ cancel_url }}" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>

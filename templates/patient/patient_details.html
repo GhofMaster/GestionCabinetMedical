@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ patient }}{% endblock %}
+{% block content %}
+<h1>Patient : {{ patient }}</h1>
+
+<div class="card">
+    <dl>
+        <dt>Nom d'utilisateur</dt><dd>{{ patient.username }}</dd>
+        <dt>Nom</dt><dd>{{ patient.last_name }}</dd>
+        <dt>Prénom</dt><dd>{{ patient.first_name }}</dd>
+        <dt>Email</dt><dd>{{ patient.email|default:"—" }}</dd>
+        <dt>CIN</dt><dd>{{ patient.national_id }}</dd>
+        <dt>Téléphone</dt><dd>{{ patient.phone }}</dd>
+        <dt>Date de naissance</dt><dd>{{ patient.birth_date|date:"d/m/Y" }}</dd>
+    </dl>
+
+    <h3>Rendez-vous ({{ patient.appointments.count }})</h3>
+    <ul>
+        {% for a in patient.appointments.all %}
+        <li><a href="{% url 'appointment:appointment_details' a.pk %}">{{ a.appointment_date|date:"d/m/Y H:i" }}</a>
+            — {{ a.doctor }} <span class="badge {{ a.status }}">{{ a.get_status_display }}</span></li>
+        {% empty %}<li class="muted">Aucun rendez-vous.</li>{% endfor %}
+    </ul>
+
+    <a class="btn btn-warning" href="{% url 'account:patient_update' patient.pk %}">Modifier</a>
+    <a class="btn btn-danger" href="{% url 'account:patient_delete' patient.pk %}">Supprimer</a>
+    <a class="btn btn-secondary" href="{% url 'account:patients_list' %}">Retour à la liste</a>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Modifier{% else %}Ajouter{% endif %} une spécialité{% endblock %}
+{% block content %}
+<h1>{% if object %}Modifier la spécialité « {{ object }} »{% else %}Ajouter une spécialité{% endif %}</h1>
+{% url 'account:specialties_list' as cancel_url %}
+{% include 'includes/form.html' %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ specialty }}{% endblock %}
+{% block content %}
+<h1>Spécialité : {{ specialty.name }}</h1>
+
+<div class="card">
+    <h3>Médecins ({{ specialty.doctors.count }})</h3>
+    <ul>
+        {% for d in specialty.doctors.all %}
+        <li><a href="{% url 'account:doctor_details' d.pk %}">{{ d }}</a> — {{ d.license_number }}</li>
+        {% empty %}<li class="muted">Aucun médecin dans cette spécialité.</li>{% endfor %}
+    </ul>
+
+    <a class="btn btn-warning" href="{% url 'account:specialty_update' specialty.pk %}">Modifier</a>
+    <a class="btn btn-danger" href="{% url 'account:specialty_delete' specialty.pk %}">Supprimer</a>
+    <a class="btn btn-secondary" href="{% url 'account:specialties_list' %}">Retour à la liste</a>
+</div>
+{% endblock %}
